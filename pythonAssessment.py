@@ -1,16 +1,10 @@
-import re
-
-# Read the news article
-with open("news_article.txt", "r") as file:
-    article = file.read()
-
-
 def count_specific_word(text, search_word):
-    words = re.findall(r'\b\w+\b', text.lower())
+    words = text.lower().split()
 
     count = 0
 
     for word in words:
+        word = word.strip(".,!?;:\"'()")
         if word == search_word.lower():
             count += 1
 
@@ -21,11 +15,13 @@ def identify_most_common_word(text):
     if text == "":
         return None
 
-    words = re.findall(r'\b\w+\b', text.lower())
+    words = text.lower().split()
 
     word_counts = {}
 
     for word in words:
+        word = word.strip(".,!?;:\"'()")
+
         if word in word_counts:
             word_counts[word] += 1
         else:
@@ -43,17 +39,18 @@ def identify_most_common_word(text):
 
 
 def calculate_average_word_length(text):
-    words = re.findall(r'\b\w+\b', text)
+    words = text.split()
 
     if len(words) == 0:
-        return 0.0
+        return 0
 
-    total_length = 0
+    total = 0
 
     for word in words:
-        total_length += len(word)
+        clean = word.strip(".,!?;:\"'()")
+        total += len(clean)
 
-    return total_length / len(words)
+    return total / len(words)
 
 
 def count_paragraphs(text):
@@ -64,8 +61,8 @@ def count_paragraphs(text):
 
     count = 0
 
-    for paragraph in paragraphs:
-        if paragraph.strip() != "":
+    for p in paragraphs:
+        if p.strip() != "":
             count += 1
 
     return count
@@ -76,19 +73,9 @@ def count_sentences(text):
         return 1
 
     count = 0
-    i = 0
 
-    while i < len(text):
-        if text[i] in ".!?":
+    for char in text:
+        if char in ".!?":
             count += 1
-        i += 1
 
     return count
-
-
-# Display results
-print("Count of 'the':", count_specific_word(article, "the"))
-print("Most common word:", identify_most_common_word(article))
-print("Average word length:", calculate_average_word_length(article))
-print("Number of paragraphs:", count_paragraphs(article))
-print("Number of sentences:", count_sentences(article))
